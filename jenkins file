@@ -1,0 +1,48 @@
+pipeline {
+    agent any
+
+    environment {
+        // Define environment variables here
+        APP_NAME = "MyApp"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo "Building ${APP_NAME}..."
+                // Replace with your actual build command, e.g., mvn package
+                sh 'echo "Simulating build process..."'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running tests...'
+                // Replace with your actual test command
+                sh 'echo "Simulating test process..."'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application...'
+                // Replace with your actual deploy command
+                sh 'echo "Simulating deployment..."'
+            }
+        }
+    }
+     post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed.'
+        }
+    }
+}
